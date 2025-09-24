@@ -1,0 +1,341 @@
+/* Main container */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 60px;
+  background: #f8f9fa;
+  font-family: 'Google Sans', 'Roboto', 'Segoe UI', sans-serif;
+  color: #202124;
+  height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  margin-left: 200px;
+}
+
+/* Navbar */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.nav p {
+  font-size: 22px;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.nav img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* Greeting */
+.greet {
+  margin-bottom: 40px;
+}
+
+.greet p:first-child {
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.greet p:first-child .blue {
+  color: #1a73e8;
+}
+
+.greet p:first-child .red {
+  color: #d93025;
+}
+
+.greet p:last-child {
+  font-size: 24px;
+  font-weight: 400;
+  color: #5f6368;
+  margin: 8px 0 0 0;
+}
+
+/* Cards (suggestions) */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 120px; /* Space for bottom search bar */
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #202124;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  padding: 12px 16px;
+  border-radius: 24px;
+  background: transparent;
+}
+
+.card:hover {
+  background: #f1f3f4;
+}
+
+.card img {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+  order: -1; /* Reorder icon to left since JSX has p before img */
+}
+
+.card p {
+  margin: 0;
+  flex: 1;
+}
+
+/* Bottom search */
+.bottomSearch {
+  position: absolute;
+  bottom: 20px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.Searchbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  border-radius: 24px;
+  padding: 12px 20px;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  border: 1px solid #dadce0;
+}
+
+.Searchbar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-family: inherit;
+  color: #202124;
+  background: transparent;
+  padding: 0;
+  margin: 0 16px 0 0;
+}
+
+.Searchbar input::placeholder {
+  color: #9aa0a6;
+}
+
+.Searchbar > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Searchbar img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.Searchbar img:hover {
+  opacity: 1;
+}
+
+.bottomSearch p {
+  font-size: 14px;
+  color: #5f6368;
+  margin: 0;
+  text-align: center;
+  font-weight: 400;
+}
+
+/* Result section */
+.result {
+  padding: 0 5%;
+  max-height: calc(100vh - 250px);
+  overflow-y: scroll;
+}
+.result::-webkit-scrollbar {
+  width: 8px;
+}
+
+.result-title {
+  margin: 40px 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-title img {
+  width: 40px;
+  border-radius: 50%;
+}
+
+.result-title p {
+  color: #585858;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.result-data {
+  display: flex;
+  align-items: start;
+  gap: 20px;
+}
+
+.result-data img {
+  width: 40px;
+  border-radius: 50%;
+}
+
+.result-data p {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: none;
+  text-align: justify;
+}
+
+.result img {
+  width: 40px;
+  border-radius: 50%;
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loader hr {
+  border: none;
+  height: 20px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main {
+    padding: 20px;
+    margin-left: 0;
+  }
+
+  .nav {
+    margin-bottom: 20px;
+  }
+
+  .nav p {
+    font-size: 18px;
+  }
+
+  .greet p:first-child {
+    font-size: 28px;
+  }
+
+  .greet p:last-child {
+    font-size: 20px;
+  }
+
+  .cards {
+    gap: 12px;
+    margin-bottom: 80px;
+  }
+
+  .card {
+    padding: 10px 14px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .result {
+    padding: 0;
+  }
+
+  .result-title p {
+    font-size: 16px;
+  }
+
+  .result-data p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .bottomSearch {
+    left: 20px;
+    right: 20px;
+    bottom: 10px;
+  }
+
+  .Searchbar {
+    padding: 10px 18px;
+  }
+
+  .Searchbar input {
+    margin: 0 12px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 15px;
+  }
+
+  .nav p {
+    font-size: 16px;
+  }
+
+  .greet p:first-child {
+    font-size: 24px;
+  }
+
+  .greet p:last-child {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+  .result-title p {
+    font-size: 15px;
+  }
+
+  .result-data p {
+    font-size: 15px;
+  }
+
+  .bottomSearch p {
+    font-size: 13px;
+  }
+}
